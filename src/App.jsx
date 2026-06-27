@@ -15,23 +15,44 @@ const SCHEDULE = [
   { rnd: 13, name: "Italian Grand Prix", circuit: "Monza", flag: "🇮🇹", start: "2026-09-06T13:00:00Z" },
 ];
 
+// Standings after the Catalunya GP (round 7 of 22). Team colours per livery.
 const DRIVERS = [
-  { pos: 1, name: "Kimi Antonelli", code: "ANT", team: "Mercedes", pts: 156, color: "#27F4D2" },
-  { pos: 2, name: "Lewis Hamilton", code: "HAM", team: "Ferrari", pts: 115, color: "#E80020" },
-  { pos: 3, name: "George Russell", code: "RUS", team: "Mercedes", pts: 106, color: "#27F4D2" },
-  { pos: 4, name: "Charles Leclerc", code: "LEC", team: "Ferrari", pts: 98, color: "#E80020" },
-  { pos: 5, name: "Max Verstappen", code: "VER", team: "Red Bull", pts: 89, color: "#3671C6" },
-  { pos: 6, name: "Lando Norris", code: "NOR", team: "McLaren", pts: 77, color: "#FF8000" },
-  { pos: 7, name: "Oscar Piastri", code: "PIA", team: "McLaren", pts: 71, color: "#FF8000" },
-  { pos: 8, name: "Fernando Alonso", code: "ALO", team: "Aston Martin", pts: 44, color: "#229971" },
+  { pos: 1, name: "Kimi Antonelli", code: "ANT", team: "Mercedes", pts: 156, color: "#27F4D2", flag: "🇮🇹" },
+  { pos: 2, name: "Lewis Hamilton", code: "HAM", team: "Ferrari", pts: 115, color: "#E80020", flag: "🇬🇧" },
+  { pos: 3, name: "George Russell", code: "RUS", team: "Mercedes", pts: 106, color: "#27F4D2", flag: "🇬🇧" },
+  { pos: 4, name: "Charles Leclerc", code: "LEC", team: "Ferrari", pts: 75, color: "#E80020", flag: "🇲🇨" },
+  { pos: 5, name: "Lando Norris", code: "NOR", team: "McLaren", pts: 73, color: "#FF8000", flag: "🇬🇧" },
+  { pos: 6, name: "Oscar Piastri", code: "PIA", team: "McLaren", pts: 68, color: "#FF8000", flag: "🇦🇺" },
+  { pos: 7, name: "Max Verstappen", code: "VER", team: "Red Bull", pts: 55, color: "#3671C6", flag: "🇳🇱" },
+  { pos: 8, name: "Pierre Gasly", code: "GAS", team: "Alpine", pts: 41, color: "#0093CC", flag: "🇫🇷" },
+  { pos: 9, name: "Isack Hadjar", code: "HAD", team: "Red Bull", pts: 34, color: "#3671C6", flag: "🇫🇷" },
+  { pos: 10, name: "Liam Lawson", code: "LAW", team: "Racing Bulls", pts: 26, color: "#6692FF", flag: "🇳🇿" },
+  { pos: 11, name: "Oliver Bearman", code: "BEA", team: "Haas", pts: 18, color: "#B6BABD", flag: "🇬🇧" },
+  { pos: 12, name: "Franco Colapinto", code: "COL", team: "Alpine", pts: 16, color: "#0093CC", flag: "🇦🇷" },
+  { pos: 13, name: "Arvid Lindblad", code: "LIN", team: "Racing Bulls", pts: 12, color: "#6692FF", flag: "🇬🇧" },
+  { pos: 14, name: "Carlos Sainz", code: "SAI", team: "Williams", pts: 6, color: "#64C4FF", flag: "🇪🇸" },
+  { pos: 15, name: "Alex Albon", code: "ALB", team: "Williams", pts: 5, color: "#64C4FF", flag: "🇹🇭" },
+  { pos: 16, name: "Esteban Ocon", code: "OCO", team: "Haas", pts: 3, color: "#B6BABD", flag: "🇫🇷" },
+  { pos: 17, name: "Gabriel Bortoleto", code: "BOR", team: "Audi", pts: 2, color: "#00E701", flag: "🇧🇷" },
+  { pos: 18, name: "Fernando Alonso", code: "ALO", team: "Aston Martin", pts: 1, color: "#229971", flag: "🇪🇸" },
+  { pos: 19, name: "Lance Stroll", code: "STR", team: "Aston Martin", pts: 0, color: "#229971", flag: "🇨🇦" },
+  { pos: 20, name: "Nico Hülkenberg", code: "HUL", team: "Audi", pts: 0, color: "#00E701", flag: "🇩🇪" },
+  { pos: 21, name: "Valtteri Bottas", code: "BOT", team: "Cadillac", pts: 0, color: "#C8A45C", flag: "🇫🇮" },
+  { pos: 22, name: "Sergio Pérez", code: "PER", team: "Cadillac", pts: 0, color: "#C8A45C", flag: "🇲🇽" },
 ];
 
 const CONSTRUCTORS = [
   { pos: 1, name: "Mercedes", pts: 262, color: "#27F4D2" },
   { pos: 2, name: "Ferrari", pts: 190, color: "#E80020" },
-  { pos: 3, name: "Red Bull", pts: 141, color: "#3671C6" },
-  { pos: 4, name: "McLaren", pts: 132, color: "#FF8000" },
-  { pos: 5, name: "Aston Martin", pts: 61, color: "#229971" },
+  { pos: 3, name: "McLaren", pts: 141, color: "#FF8000" },
+  { pos: 4, name: "Red Bull", pts: 89, color: "#3671C6" },
+  { pos: 5, name: "Alpine", pts: 57, color: "#0093CC" },
+  { pos: 6, name: "Racing Bulls", pts: 38, color: "#6692FF" },
+  { pos: 7, name: "Haas", pts: 21, color: "#B6BABD" },
+  { pos: 8, name: "Williams", pts: 11, color: "#64C4FF" },
+  { pos: 9, name: "Audi", pts: 2, color: "#00E701" },
+  { pos: 10, name: "Aston Martin", pts: 1, color: "#229971" },
+  { pos: 11, name: "Cadillac", pts: 0, color: "#C8A45C" },
 ];
 
 const CIRCUITS = [
@@ -168,49 +189,102 @@ function Countdown() {
 /* ------------------------------ tabs ----------------------------- */
 const TABS = ["Race", "Standings", "Circuits", "News", "Trivia"];
 
-function Standings() {
-  const [view, setView] = useState("drivers");
-  const data = view === "drivers" ? DRIVERS : CONSTRUCTORS;
-  const max = data[0].pts;
+function StandingRow({ row, max, index, isTeam }) {
   return (
-    <div>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-        {["drivers", "teams"].map((v) => (
-          <button key={v} onClick={() => setView(v === "teams" ? "teams" : "drivers")}
-            style={{
-              flex: 1, padding: "9px 0", borderRadius: 8, cursor: "pointer",
-              fontFamily: mono, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase",
-              border: `1px solid ${view === v ? C.text : C.line}`,
-              background: view === v ? C.text : "transparent",
-              color: view === v ? C.bg : C.dim, fontWeight: 600,
-            }}>{v}</button>
-        ))}
-      </div>
-      {data.map((row) => (
-        <div key={row.pos} style={{
-          display: "flex", alignItems: "center", gap: 12, padding: "12px 14px",
-          background: C.panel, border: `1px solid ${C.line}`, borderRadius: 10, marginBottom: 8,
-        }}>
-          <span style={{ fontFamily: mono, fontSize: 14, fontWeight: 700, color: C.dim, width: 20 }}>{row.pos}</span>
-          <span style={{ width: 4, height: 30, borderRadius: 2, background: row.color, flexShrink: 0 }} />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 15 }}>
-              {row.name}{row.code && <span style={{ color: C.dim, fontFamily: mono, fontSize: 11, marginLeft: 8 }}>{row.code}</span>}
-            </div>
-            {row.team && <div style={{ fontFamily: mono, fontSize: 11, color: C.dim }}>{row.team}</div>}
-            <div style={{ height: 3, background: C.line, borderRadius: 2, marginTop: 6, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${(row.pts / max) * 100}%`, background: row.color, borderRadius: 2 }} />
-            </div>
-          </div>
-          <div style={{ textAlign: "right" }}>
-            <span style={{ fontFamily: mono, fontSize: 20, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{row.pts}</span>
-            <span style={{ fontFamily: mono, fontSize: 10, color: C.dim, display: "block" }}>PTS</span>
-          </div>
+    <div
+      style={{
+        display: "flex", alignItems: "center", gap: 12, padding: "12px 14px",
+        background: C.panel, border: `1px solid ${C.line}`, borderRadius: 10, marginBottom: 8,
+        animation: `slideIn .42s cubic-bezier(.2,.7,.3,1) both`,
+        animationDelay: `${index * 55}ms`,
+      }}
+    >
+      <span style={{
+        fontFamily: mono, fontSize: 14, fontWeight: 700,
+        color: row.pos <= 3 ? row.color : C.dim, width: 22, textAlign: "center",
+      }}>{row.pos}</span>
+      <span style={{ width: 4, height: 32, borderRadius: 2, background: row.color, flexShrink: 0 }} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 15, display: "flex", alignItems: "center", gap: 7 }}>
+          {row.flag && <span style={{ fontSize: 15 }}>{row.flag}</span>}
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.name}</span>
+          {row.code && <span style={{ color: C.dim, fontFamily: mono, fontSize: 11 }}>{row.code}</span>}
         </div>
+        {row.team && <div style={{ fontFamily: mono, fontSize: 11, color: C.dim, marginTop: 1 }}>{row.team}</div>}
+        <div style={{ height: 3, background: C.line, borderRadius: 2, marginTop: 6, overflow: "hidden" }}>
+          <div style={{ height: "100%", width: `${max ? (row.pts / max) * 100 : 0}%`, background: row.color, borderRadius: 2, transition: "width .5s" }} />
+        </div>
+      </div>
+      <div style={{ textAlign: "right", minWidth: 34 }}>
+        <span style={{ fontFamily: mono, fontSize: 20, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{row.pts}</span>
+        <span style={{ fontFamily: mono, fontSize: 10, color: C.dim, display: "block" }}>PTS</span>
+      </div>
+    </div>
+  );
+}
+
+function Segmented({ options, value, onChange }) {
+  return (
+    <div style={{ display: "flex", gap: 8 }}>
+      {options.map((o) => (
+        <button key={o.id} onClick={() => onChange(o.id)} style={{
+          flex: 1, padding: "9px 0", borderRadius: 8, cursor: "pointer",
+          fontFamily: mono, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase",
+          border: `1px solid ${value === o.id ? C.text : C.line}`,
+          background: value === o.id ? C.text : "transparent",
+          color: value === o.id ? C.bg : C.dim, fontWeight: 600,
+        }}>{o.label}</button>
       ))}
     </div>
   );
 }
+
+function Standings() {
+  const [view, setView] = useState("drivers");
+  const [seg, setSeg] = useState("top");
+
+  const isTeam = view === "teams";
+  const full = isTeam ? CONSTRUCTORS : DRIVERS;
+  const max = full[0].pts;
+
+  // Drivers split into two halves; teams (11) shown in one list.
+  const rows = isTeam ? full : seg === "top" ? full.slice(0, 10) : full.slice(10);
+  // key forces remount so the stagger animation replays on every switch
+  const animKey = `${view}-${isTeam ? "all" : seg}`;
+
+  return (
+    <div>
+      <style>{`@keyframes slideIn {from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:translateX(0)}}`}</style>
+
+      <Segmented
+        options={[{ id: "drivers", label: "Drivers" }, { id: "teams", label: "Teams" }]}
+        value={view}
+        onChange={(v) => { setView(v); setSeg("top"); }}
+      />
+
+      {!isTeam && (
+        <div style={{ marginTop: 10 }}>
+          <Segmented
+            options={[{ id: "top", label: "P1–10" }, { id: "bottom", label: "P11–22" }]}
+            value={seg}
+            onChange={setSeg}
+          />
+        </div>
+      )}
+
+      <div style={{ fontFamily: mono, fontSize: 10, color: C.dim, letterSpacing: 1, margin: "16px 2px 12px" }}>
+        AFTER ROUND 7 · CATALUNYA GP
+      </div>
+
+      <div key={animKey}>
+        {rows.map((row, i) => (
+          <StandingRow key={row.pos} row={row} max={max} index={i} isTeam={isTeam} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 
 function Circuits() {
   const [open, setOpen] = useState(0);
